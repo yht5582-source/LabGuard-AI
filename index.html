@@ -2953,7 +2953,7 @@ function meetingGenerate() {
   const item = (k, v, note) => '<div class="feature"><b>' + esc(k) + '</b>：' + esc(v) + '<div class="small">' + esc(note) + '</div></div>';
   const h3 = text => '<h3 style="margin-top:14px">' + text + '</h3>';
   $('meetReport').innerHTML =
-    '<div style="border-bottom:2px solid #bfd0df;padding-bottom:10px"><h2>' + esc(m.title) + '</h2><div>' + esc(m.month) + '｜會議日期 ' + esc(m.date) + '</div><b>模擬草稿 — 未簽核／非正式品質佐證</b></div>' +
+    '<div style="border-bottom:2px solid #bfd0df;padding-bottom:10px"><h2>' + esc(m.title) + '</h2><div class="paper-decision"><b>會議重點（模擬資料）</b>｜未結 ' + m.capOpen + ' 件；逾期 ' + m.capLate + ' 件；QC 影響待核對 ' + m.impactPending + ' 筆。</div><div>' + esc(m.month) + '｜會議日期 ' + esc(m.date) + '</div><b>模擬草稿 — 未簽核／非正式品質佐證</b></div>' +
     h3('一、TAT 監測（當前資料快照，非當月統計）') +
     item('分析筆數', String(m.tatCount), m.tatMode === 'demo' ? '90 筆合成資料及目前篩選' : '使用者去識別化 CSV 及目前篩選') +
     item('達標率', rate, '依各筆目標值；未按月份分組') +
